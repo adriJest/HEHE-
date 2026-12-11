@@ -27,43 +27,67 @@
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
 a{color:var(--accent)}
 header,main,footer{max-width:1000px;margin:0 auto;padding:0 1rem}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding-top:1rem}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.75rem;padding:1rem 1rem 0}
 .brand h1{margin:0;font-size:1.4rem}
 .brand p{margin:0;color:var(--muted);font-size:.9rem}
-nav a{margin-left:1rem;text-decoration:none;font-weight:600}
+nav{display:flex;flex-wrap:wrap;gap:.25rem}
+nav a{padding:.4rem .55rem;border-radius:7px;text-decoration:none;font-weight:600;white-space:nowrap}
+nav a:hover,nav a[aria-current="page"]{background:var(--bg);color:var(--accent)}
 button,select,input,textarea{font:inherit}
 button{background:var(--accent);color:var(--accent-text);border:0;border-radius:8px;padding:.5rem .9rem;cursor:pointer}
 button.secondary{background:transparent;color:var(--text);border:1px solid var(--border)}
+button:disabled{opacity:.65;cursor:wait}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 input,select,textarea{background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:.5rem .7rem;width:100%}
-.hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-top:1.25rem}
-.hero h2{margin:.2rem 0;font-size:1.8rem}
+.hero{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(1rem,3vw,1.5rem);margin-top:1.25rem}
+.hero h2{margin:.2rem 0;font-size:clamp(1.5rem,4vw,1.9rem);line-height:1.2}
 .tagline{color:var(--accent);font-weight:600;margin:0}
+.start-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.65rem;list-style:none;padding:0;margin:1.25rem 0}
+.start-steps li{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:.8rem}
+.start-steps strong,.start-steps span{display:block}
+.start-steps span{color:var(--muted);font-size:.9rem}
+.step-number{color:var(--accent)!important;font-size:.78rem!important;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
 .levels{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0}
 .levels button.active{outline:3px solid var(--accent);outline-offset:1px}
-.search-row{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:.5rem;margin-top:1rem}
-@media (max-width:700px){.search-row{grid-template-columns:1fr}}
+.search-row{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:.5rem;margin-top:.5rem}
+@media (max-width:700px){
+  header{align-items:flex-start}
+  .brand{flex:1 0 100%}
+  nav{width:100%}
+  nav a{flex:1 1 auto;text-align:center}
+  .start-steps{grid-template-columns:1fr}
+  .search-row{grid-template-columns:1fr}
+}
 section{margin-top:1.5rem}
 h3{margin-bottom:.4rem}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:.9rem}
-.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;text-align:left}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1rem;cursor:pointer;text-align:left;transition:transform .15s ease,border-color .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 24px rgba(31,111,235,.10)}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .card h4{margin:.2rem 0;font-size:1.05rem}
 .meta{color:var(--muted);font-size:.85rem}
 .badge{display:inline-block;font-size:.75rem;border:1px solid var(--border);border-radius:999px;padding:.05rem .5rem;margin-right:.3rem;color:var(--muted)}
 .draft{background:var(--warn-bg);color:var(--warn);border-radius:6px;padding:.25rem .5rem;font-size:.85rem;display:inline-block;margin:.4rem 0}
 .disclaimer{background:var(--warn-bg);color:var(--warn);border-radius:10px;padding:.75rem 1rem;margin:1rem 0;font-size:.92rem}
 .hidden{display:none!important}
-#detail{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.5rem;margin-top:1.25rem}
+#detail{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(1rem,3vw,1.5rem);margin-top:1.25rem}
 #detail ul,.panel ul{padding-left:1.2rem}
-.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:1.25rem;margin-top:1.25rem}
+.panel{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:clamp(1rem,3vw,1.25rem);margin-top:1.25rem}
 .row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.model-controls{align-items:flex-end}
+.model-picker{flex:1 1 15rem;min-width:min(100%,15rem)}
+.model-picker select{margin-top:.25rem}
+.model-controls #spin{width:auto}
 .card-item{border:1px solid var(--border);border-radius:10px;padding:.75rem;margin-top:.6rem;background:var(--bg)}
 .card-item p{margin:.2rem 0}
-#viewer{width:100%;height:420px;border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+#viewer{width:100%;height:clamp(280px,55vh,420px);border-radius:12px;overflow:hidden;border:1px solid var(--border)}
+#pmResults li{padding:.55rem 0;border-bottom:1px solid var(--border)}
+#pmResults li:last-child{border-bottom:0}
 footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;border-top:1px solid var(--border);padding-top:1rem}
 .empty{color:var(--muted)}
 .skip{position:absolute;left:-9999px}
 .skip:focus{left:1rem;top:1rem;background:var(--surface);padding:.5rem;z-index:10}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
 </style>
 </head>
 <body>
@@ -75,13 +99,14 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;b
     <p>Ways Around Neuroscience Efficiently</p>
   </div>
   <nav aria-label="Primary">
-    <a href="#" data-view="home">Home</a>
-    <a href="#" data-view="study">Study</a>
-    <a href="#" data-view="3d">3D</a>
-    <a href="#" data-view="research">Research</a>
-    <a href="#" data-view="profile">Profile</a>
-    <a href="#" data-view="about">About</a>
-    <a href="#" data-view="legal">Legal</a>
+    <a href="#topics" data-view="home" aria-current="page">Topics</a>
+    <a href="#structures" data-view="3d">Structures</a>
+    <a href="#pubmed" data-view="research">PubMed</a>
+    <a href="#flashcards" data-view="study">Flashcards</a>
+    <a href="#profile" data-view="profile">Profile</a>
+    <a href="#about" data-view="about">About</a>
+    <a href="#safety" data-view="legal">Safety &amp; privacy</a>
+    <a href="#login" data-view="login">Sign in</a>
   </nav>
   <div class="row">
     <label for="themeSel" class="meta">Theme</label>
@@ -97,14 +122,19 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;b
 
 <div id="view-home">
   <div class="hero">
-    <p class="tagline">Explore the brain. Learn at your level.</p>
-    <h2>Neuroscience and neurosurgery, explained step by step</h2>
-    <p>WANE is a searchable, filterable library of topics and terms for beginners and advanced learners. Pick your level, then search or browse.</p>
+    <p class="tagline">A friendly starting point for exploring the brain</p>
+    <h2>Explore neuroscience, one topic at a time</h2>
+    <p>Browse short learning guides, explore schematic structures in 2D and 3D, then follow a topic into PubMed research. No account or prior experience is needed.</p>
+    <ol class="start-steps" aria-label="How to get started">
+      <li><span class="step-number">Step 1</span><strong>Choose a topic</strong><span>Search or browse the guides below.</span></li>
+      <li><span class="step-number">Step 2</span><strong>Explore a structure</strong><span>Open the 2D diagram and interactive 3D model.</span></li>
+      <li><span class="step-number">Step 3</span><strong>Find research</strong><span>Open related PubMed records from a topic or model.</span></li>
+    </ol>
     <div class="disclaimer" role="note">
-      WANE is an educational resource. It is not a substitute for a qualified clinician, medical training, or professional advice. Do not use it to diagnose or treat any condition.
+      For physician education and research reference only. WANE is not a clinical decision-support tool and must not inform diagnosis, treatment, or patient-care decisions. Content is source-checked, not peer-reviewed or clinically validated.
     </div>
 
-    <h3>Choose your level</h3>
+    <h3>Choose a learning level <span class="meta">(optional)</span></h3>
     <div class="levels" role="group" aria-label="Learning level">
       <button class="secondary" data-level="Curious">Curious</button>
       <button class="secondary" data-level="High School">High School</button>
@@ -113,37 +143,37 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;b
       <button class="secondary" data-level="Researcher">Researcher</button>
       <button class="secondary" data-level="Lecturer">Lecturer</button>
     </div>
-    <p class="meta" id="levelNote">No level selected. Showing all content. You can change your level at any time.</p>
+    <p class="meta" id="levelNote">No level selected. All topics are shown. Choose a level to filter, or skip this step.</p>
 
     <form id="searchForm" role="search">
-      <label for="q" class="meta">Search topics and resources</label>
+      <label for="q" class="meta">Search neuroscience topics</label>
       <div class="search-row">
-        <input id="q" type="search" placeholder="e.g. synapse, cerebellum, blood-brain barrier">
+        <input id="q" type="search" placeholder="Try “memory” or “cerebellum”" aria-describedby="searchHelp">
         <select id="fType" aria-label="Filter by content type">
           <option value="">All types</option>
           <option>Topic</option>
           <option>Terminology</option>
-          <option>Case study</option>
         </select>
         <select id="fLevel" aria-label="Filter by learning level">
           <option value="">All levels</option>
           <option>Curious</option><option>High School</option><option>Premed</option>
           <option>Med School</option><option>Researcher</option><option>Lecturer</option>
         </select>
-        <select id="fDate" aria-label="Filter by date">
+        <select id="fDate" aria-label="Sort topics by date">
           <option value="">Any date</option>
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
+          <option value="newest">Newest topics first</option>
+          <option value="oldest">Oldest topics first</option>
         </select>
       </div>
+      <p class="meta" id="searchHelp">Results update as you type. Use the filters to narrow by content type or learning level.</p>
     </form>
   </div>
 
   <section aria-labelledby="resultsHead">
-    <h3 id="resultsHead">Results</h3>
-    <p class="meta" id="resultCount"></p>
+    <h3 id="resultsHead">Browse topics</h3>
+    <p class="meta" id="resultCount" aria-live="polite"></p>
     <div id="results" class="grid"></div>
-    <p id="emptyState" class="empty hidden">No matches. Try a broader term or clear the filters. <button class="secondary" id="clearFilters">Clear filters</button></p>
+    <p id="emptyState" class="empty hidden" aria-live="polite">No topics match those filters. Try a broader search or clear the filters. <button class="secondary" id="clearFilters">Clear filters</button></p>
   </section>
 </div>
 
@@ -152,7 +182,7 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;b
 <div id="view-study" class="hidden">
   <div class="hero">
     <h2>Study tools</h2>
-    <p class="meta">Flash cards are saved in this browser only. They are not synced or backed up. Use Export to keep a copy.</p>
+    <p class="meta">Flash cards are saved in this browser only. They are not synced or backed up. Use Export to keep a copy. Cards you create are user-generated and are not reviewed by WANE.</p>
     <form id="cardForm" class="panel" style="margin-top:0">
       <h3>New flash card</h3>
       <label for="front" class="meta">Front (question)</label>
@@ -176,16 +206,30 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;b
   </div>
 </div>
 
+<div id="view-login" class="hidden panel">
+  <p class="tagline">Account access</p>
+  <h2>Sign in</h2>
+  <p>WANE sign-in is not connected in this prototype. There are no user accounts or authentication service, so this page does not ask for or store passwords.</p>
+  <div class="disclaimer" role="note">Do not enter a real password or sensitive personal information. Your flashcards and optional profile are saved only in this browser; no account is needed to use them.</div>
+  <div class="row">
+    <button type="button" id="guestContinue">Continue as guest</button>
+    <a href="#flashcards">Open flashcards saved on this device</a>
+  </div>
+</div>
+
 <div id="view-3d" class="hidden panel">
-  <h2>3D models</h2>
-  <p class="disclaimer">These are schematic models built from simple shapes. They are not to scale and are not anatomically accurate enough for study of real specimens. They are not for diagnosis or treatment.</p>
-  <div class="row" style="margin-bottom:.75rem">
-    <label for="modelSel" class="meta">Choose a model</label>
-    <select id="modelSel" style="width:auto;min-width:260px"></select>
+  <h2>Explore brain structures</h2>
+  <p class="meta">Choose a structure to see its interactive 3D model, labeled 2D diagram, and a shortcut to related PubMed papers.</p>
+  <p class="disclaimer">These are schematic illustrations, not to scale and not anatomically precise. They are for physician education and research reference only, not for clinical decisions or patient care.</p>
+  <div class="row model-controls" style="margin-bottom:.75rem">
+    <label for="modelSel" class="meta model-picker">Choose a structure
+      <select id="modelSel"></select>
+    </label>
     <label class="meta"><input type="checkbox" id="spin" checked style="width:auto"> Auto-rotate</label>
     <button class="secondary" id="resetView">Reset view</button>
   </div>
-  <div id="viewer" role="img" aria-label="Rotatable 3D schematic"></div>
+  <div id="viewer" role="region" aria-label="Interactive 3D structure model"></div>
+  <p class="meta">Drag to rotate; scroll or pinch to zoom. The labeled 2D diagram and part descriptions are below.</p>
   <div id="modelInfo" style="margin-top:.75rem"></div>
 </div>
 
@@ -211,22 +255,24 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;b
 </div>
 
 <div id="view-research" class="hidden panel">
-  <h2>Research search (PubMed)</h2>
-  <p class="meta">Search the PubMed database of biomedical research. Results show titles, authors, journals, and dates. Open a record to read the abstract on PubMed. WANE does not copy abstracts or full papers, and it does not review the research it finds.</p>
+  <h2>Search PubMed</h2>
+  <p class="meta">Search the PubMed database of biomedical research. Results show titles, authors, journals, and dates; open a record to read its abstract on PubMed. WANE does not copy abstracts or full papers, and it does not review the research it finds. Start a search from any topic or 3D model to explore related papers.</p>
   <form id="pmForm" role="search" class="row" style="margin-top:.75rem">
-    <label for="pmQ" class="meta" style="width:100%">Search terms (for example: basal ganglia Parkinson disease)</label>
-    <input id="pmQ" type="search" required maxlength="200" style="flex:1;min-width:220px">
+    <label for="pmQ" class="meta" style="width:100%">What neuroscience topic are you curious about?</label>
+    <input id="pmQ" type="search" required maxlength="200" placeholder="e.g. memory, hippocampus, synaptic plasticity" style="flex:1;min-width:220px">
     <button type="submit">Search PubMed</button>
   </form>
-  <p class="meta" id="pmStatus" aria-live="polite"></p>
-  <ol id="pmResults"></ol>
-  <div class="disclaimer">Search terms are sent to the U.S. National Library of Medicine (NCBI) to get results. Research is not medical advice. Check the original paper before relying on it.</div>
+  <p class="meta" id="pmStatus" role="status" aria-live="polite" aria-atomic="true"></p>
+  <ol id="pmResults" aria-live="polite" aria-busy="false"></ol>
+  <div class="disclaimer">Search terms are sent to the U.S. National Library of Medicine (NCBI). Search results are discovery links, not evidence that a paper supports a WANE statement or that its findings are reliable; review the original source and broader evidence.</div>
 </div>
 
 <div id="view-about" class="hidden panel">
   <h2>About WANE</h2>
-  <p>WANE helps people explore neuroscience and neurosurgery at their own pace. Content is written and cited in small batches. Every page shows its review status.</p>
-  <p class="draft">Content status: Draft, not yet reviewed by a qualified clinician or scientist.</p>
+  <p>WANE is a physician education and research-reference prototype for exploring neuroscience, schematic structures, and related literature in PubMed.</p>
+  <p class="draft">Evidence check: linked sources were checked on 2026-12-12 for relevance to the brief statements. This limited source check is not peer review, clinical validation, or clinician endorsement.</p>
+  <p>PubMed search results are discovery links, not an appraisal of study quality and not proof of any WANE statement. Open and evaluate the cited source itself.</p>
+  <p>User-created flashcards are not reviewed or endorsed by WANE.</p>
   <p><strong>Community guidelines:</strong> Comments are not available in this version. When they are added, comments are user-generated content and are never medical advice. Do not post identifiable patient information, medical records, or personal health details.</p>
   <p><strong>Privacy:</strong> This version collects no personal data. Flash cards and theme settings are stored in your browser only.</p>
 </div>
@@ -234,11 +280,11 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;b
 <div id="view-legal" class="hidden panel">
   <h2>Disclaimer, terms, and privacy</h2>
   <h3>Disclaimer</h3>
-  <p>WANE is an educational resource. It is not a substitute for a qualified clinician, medical training, or professional advice. It does not provide diagnosis or treatment recommendations and does not interpret any individual's scans or symptoms. Educational images and models must not be used for diagnosis or treatment.</p>
+  <p>WANE is for physician education and research reference only. It is not a clinical decision-support tool and must not be used to influence diagnosis, treatment, or other patient-care decisions. It does not interpret an individual's scans or symptoms. Content and schematic models are not peer-reviewed or clinically validated.</p>
   <h3>Terms</h3>
-  <p>Content is provided for learning. Citations are listed with each page. Verify any information before relying on it.</p>
+  <p>Brief statements link to sources checked for relevance on 2026-12-12. This is not an exhaustive evidence review. Verify claims against the cited source and broader literature; a PubMed result alone does not establish a claim.</p>
   <h3>Privacy</h3>
-  <p>No accounts and no personal data are collected in this version. Local storage holds only your theme, learning level, profile details, and flash cards. Clearing your browser data removes them.</p>
+  <p>No real accounts and no personal data are collected in this version. Demo sign-in does not authenticate users. Local storage holds your theme, learning level, profile details, and user-created flash cards. Clearing your browser data removes them.</p>
   <p>The 3D viewer uses the three.js library, which is hosted on WANE's own site. Opening the 3D tab does not send requests to other companies.</p>
   <p>The Research tab sends your search terms to the U.S. National Library of Medicine (NCBI) through its public E-utilities service. NCBI may log these requests under its own policies.</p>
 </div>
@@ -246,113 +292,86 @@ footer{margin-top:3rem;padding-bottom:2rem;color:var(--muted);font-size:.85rem;b
 </main>
 
 <footer>
-  <p>WANE is an educational resource and not medical advice. &copy; WANE.</p>
+  <p>For physician education and research reference only; not clinical decision support. &copy; WANE.</p>
 </footer>
 
 <script>
+const CONTENT_REVIEWED = "2026-12-12";
+const SOURCES = {
+  neocortex: {label:"Douglas & Martin. Neuronal circuits of the neocortex. Annual Review of Neuroscience, 2004.", pmid:"15217339"},
+  actionPotential: {label:"Bean. The action potential in mammalian central neurons. Nature Reviews Neuroscience, 2007.", pmid:"17514198"},
+  synapse: {label:"Pitman. The versatile synapse. Journal of Experimental Biology, 1984.", pmid:"6150966"},
+  neuronPolarity: {label:"Caceres, Ye & Dotti. Neuronal polarity: demarcation, growth and commitment. Current Opinion in Cell Biology, 2012.", pmid:"22726583"},
+  bloodBrainBarrier: {label:"Abbott et al. Structure and function of the blood-brain barrier. Neurobiology of Disease, 2010.", pmid:"19664713"},
+  language: {label:"Ardila, Bernal & Rosselli. How Localized are Language Brain Areas? A Review of Brodmann Areas Involvement in Oral Language. Archives of Clinical Neuropsychology, 2016.", pmid:"26663825"},
+  hippocampus: {label:"Squire. Memory and the hippocampus: a synthesis from findings with rats, monkeys, and humans. Psychological Review, 1992.", pmid:"1594723"},
+  csfAnatomy: {label:"Sakka, Coll & Chazal. Anatomy and physiology of cerebrospinal fluid. European Annals of Otorhinolaryngology, Head and Neck Diseases, 2011.", pmid:"22100360"},
+  csfProduction: {label:"MacAulay et al. Cerebrospinal fluid production by the choroid plexus: a century of barrier research revisited. Fluids and Barriers of the CNS, 2022.", pmid:"35317823"},
+  glasgowComaScale: {label:"Teasdale & Jennett. Assessment of coma and impaired consciousness: a practical scale. The Lancet, 1974.", pmid:"4136544"},
+  cerebellumFunction: {label:"Koziol et al. Consensus paper: the cerebellum's role in movement and cognition. The Cerebellum, 2014.", pmid:"23996631"},
+  basalGanglia: {label:"Calabresi et al. Direct and indirect pathways of basal ganglia: a critical reappraisal. Nature Neuroscience, 2014.", pmid:"25065439"},
+  thalamus: {label:"Sherman. The thalamus is more than just a relay. Current Opinion in Neurobiology, 2007.", pmid:"17707635"},
+  spinalCord: {label:"Hardy. Spinal Cord Anatomy and Localization. Continuum, 2021.", pmid:"33522735"},
+  brainstem: {label:"Basinger & Hogg. Neuroanatomy, Brainstem. StatPearls, 2023.", pmid:"31335017"},
+  meninges: {label:"Advances and controversies in meningeal biology. Nature Reviews Neuroscience, 2024.", pmid:"39333784"},
+  cranialNerves: {label:"Sonne, Omole & Lopez-Ojeda. Neuroanatomy, Cranial Nerve. StatPearls, 2025.", pmid:"29261885"},
+  circleOfWillis: {label:"Jones et al. Anatomical variations of the circle of Willis and their prevalence. Clinical Anatomy, 2021.", pmid:"32713011"},
+  brainArteries: {label:"Yu & Lui. Neuroanatomy, Brain Arteries. StatPearls, 2022.", pmid:"31751084"},
+  myelinatedAxon: {label:"Functional Domains in Myelinated Axons, 2019.", pmid:"31760639"},
+  peripheralNerve: {label:"Peripheral nerve fascicles: anatomy and clinical relevance, 2003.", pmid:"14571454"},
+  spinalCordMorphology: {label:"Ganapathy, Reddy & Tadi. Neuroanatomy, Spinal Cord Morphology. StatPearls, 2024.", pmid:"31424790"},
+  spinalNerves: {label:"Kaiser & Lugo-Pico. Neuroanatomy, Spinal Nerves. StatPearls, 2023.", pmid:"31194375"},
+  ventricularSystem: {label:"Shenoy & Lui. Neuroanatomy, Ventricular System. StatPearls, 2023.", pmid:"30422527"},
+  cerebrospinalFluid: {label:"Margetis, Weisbrod & Launico. Neuroanatomy, Cerebrospinal Fluid. StatPearls, 2025.", pmid:"29262203"},
+  cerebralAqueduct: {label:"Rubino & Hogg. Neuroanatomy, Cerebral Aqueduct (Sylvian). StatPearls, 2023.", pmid:"31082032"}
+};
+
 const TOPICS = [
   {id:"cortex-layers", title:"Layers of the cerebral cortex", type:"Topic", levels:["High School","Premed","Med School"], date:"2026-01-10",
-   summary:"The cerebral cortex is organized into six layers, with differences in cell types and connections that vary across brain regions.",
-   citations:["Kandel ER, Schwartz JH, Jessell TM. Principles of Neural Science, 4th ed. McGraw-Hill; 2000. Chapters 17–19 (cortical anatomy and organization)."], verified:false},
+   summary:"Many neocortical areas have a six-layer organization, but layer structure, cell types, and connections vary across cortical regions.", sources:["neocortex"]},
   {id:"action-potential", title:"The action potential", type:"Topic", levels:["Curious","High School","Premed"], date:"2026-01-17",
-   summary:"A neuron's action potential is a brief electrical event caused by the movement of sodium and potassium ions across the cell membrane.",
-   citations:["Kandel ER, Schwartz JH, Jessell TM. Principles of Neural Science, 4th ed. McGraw-Hill; 2000. Chapter 7 (resting membrane potential)."], verified:false},
+   summary:"In mammalian central neurons, voltage-gated ion currents generate the action potential; sodium and potassium currents contribute to its rising and repolarizing phases.", sources:["actionPotential"]},
   {id:"synapse", title:"Chemical synapses", type:"Topic", levels:["Curious","High School","Premed"], date:"2026-01-24",
-   summary:"At a chemical synapse, a presynaptic neuron releases neurotransmitter that binds receptors on the postsynaptic cell, changing its activity.",
-   citations:["Kandel ER, Schwartz JH, Jessell TM. Principles of Neural Science, 4th ed. McGraw-Hill; 2000. Chapter 10 (overview of synaptic transmission)."], verified:false},
+   summary:"In a typical chemical synapse, presynaptic activity triggers neurotransmitter release; transmitter binding to postsynaptic receptors can change the receiving cell's activity.", sources:["synapse"]},
   {id:"blood-brain-barrier", title:"The blood-brain barrier", type:"Topic", levels:["Premed","Med School","Researcher"], date:"2026-02-02",
-   summary:"Tight junctions between endothelial cells, along with astrocyte and pericyte support, limit which substances move from blood into brain tissue.",
-   citations:["Abbott NJ, Patabendige AA, Dolman DE, Yusof SR, Begley DJ. Structure and function of the blood-brain barrier. Neurobiology of Disease. 2010. Review article. Volume and pages to confirm."], verified:false},
+   summary:"Brain endothelial cells and their tight junctions form a key part of the blood-brain barrier; pericytes and astrocytes also contribute to the surrounding neurovascular environment.", sources:["bloodBrainBarrier"]},
   {id:"broca-area", title:"Broca's area", type:"Terminology", levels:["High School","Premed","Med School"], date:"2026-02-09",
-   summary:"Broca's area, in the inferior frontal lobe of the dominant hemisphere, is classically associated with speech production. Damage can cause expressive language difficulty.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Telencephalon section. Edition to be confirmed."], verified:false},
+   summary:"Inferior frontal regions traditionally called Broca's area are associated with language production as part of broader, distributed language networks, rather than as an isolated speech center.", sources:["language"]},
   {id:"hippocampus", title:"The hippocampus and memory", type:"Topic", levels:["Curious","High School","Researcher"], date:"2026-02-16",
-   summary:"The hippocampus plays an important role in forming new declarative memories. Its exact mechanisms remain an active area of research.",
-   citations:["Squire LR. Memory and the hippocampus: a synthesis from findings with rats, monkeys, and humans. Psychological Review. 1992. Review article. Volume and pages to confirm."], verified:false},
+   summary:"The hippocampus and related medial temporal lobe structures are important for declarative memory; memory is not a single process confined to one structure.", sources:["hippocampus"]},
   {id:"csf", title:"Cerebrospinal fluid circulation", type:"Topic", levels:["High School","Premed","Med School"], date:"2026-02-23",
-   summary:"Cerebrospinal fluid is produced mainly by the choroid plexus within the ventricles and circulates through the ventricles and subarachnoid space.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Cerebrovascular and ventricular systems section. Edition to be confirmed."], verified:false},
+   summary:"The choroid plexus is a major site of cerebrospinal-fluid production. CSF occupies the ventricular system and subarachnoid space; its production and movement are more complex than a simple one-way loop.", sources:["csfAnatomy","csfProduction","cerebrospinalFluid"]},
   {id:"gcs", title:"Glasgow Coma Scale", type:"Terminology", levels:["Premed","Med School"], date:"2026-03-02",
-   summary:"The Glasgow Coma Scale scores eye opening, verbal response, and motor response to describe a person's level of consciousness. It is a clinical tool used by trained staff.",
-   citations:["Teasdale G, Jennett B. Assessment of coma and impaired consciousness: a practical scale. The Lancet. 1974. Original description. Volume and pages to confirm."], verified:false},
+   summary:"The Glasgow Coma Scale describes observed responsiveness using eye, verbal, and motor responses. This brief reference is not an assessment protocol or a substitute for clinical context.", sources:["glasgowComaScale"]},
   {id:"cerebellum-overview", title:"The cerebellum: overview", type:"Topic", levels:["Curious","High School","Premed"], date:"2026-03-23",
-   summary:"The cerebellum sits behind the brainstem. It helps coordinate movement, balance, and motor learning. It refines movements that are started elsewhere in the brain rather than starting them itself.",
-   citations:["Kandel ER, Schwartz JH, Jessell TM. Principles of Neural Science, 4th ed. McGraw-Hill; 2000. Movement section, including the cerebellum (chapters 33–45)."], verified:false},
-  {id:"cerebellum-structure", title:"Cerebellar structure", type:"Topic", levels:["High School","Premed","Med School"], date:"2026-03-23",
-   summary:"The cerebellum has two lateral hemispheres joined at the midline by the vermis. Three pairs of peduncles connect it to the brainstem. Its surface is folded into thin leaves called folia.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Cerebellum section. Edition to be confirmed."], verified:false},
+   summary:"The cerebellum's role in motor function is well recognized. Cognitive roles are also supported, although their nature remains less clear and some conclusions are inferential.", sources:["cerebellumFunction"]},
   {id:"basal-ganglia", title:"The basal ganglia", type:"Topic", levels:["Curious","High School","Premed","Med School"], date:"2026-04-06",
-   summary:"The basal ganglia are a group of deep forebrain nuclei, including the striatum, globus pallidus, subthalamic nucleus, and substantia nigra. They help select and regulate movement. Loss of dopamine-producing cells in the substantia nigra is central to Parkinson disease.",
-   citations:["Kandel ER, Schwartz JH, Jessell TM. Principles of Neural Science, 4th ed. McGraw-Hill; 2000. Chapter 43 (basal ganglia)."], verified:false},
+   summary:"Basal-ganglia circuits participate in movement and action selection. The familiar direct/indirect pathway model is useful but incomplete and should not be treated as a full account of circuit function.", sources:["basalGanglia"]},
   {id:"thalamus", title:"The thalamus", type:"Topic", levels:["High School","Premed","Med School"], date:"2026-04-06",
-   summary:"The thalamus relays most sensory information, other than smell, to the cerebral cortex. It also takes part in arousal and motor control.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Diencephalon section (thalamus). Edition to be confirmed."], verified:false},
+   summary:"The thalamus participates in reciprocal thalamocortical circuits and is more than a passive relay; its roles vary across nuclei and pathways.", sources:["thalamus"]},
   {id:"spinal-cord", title:"The spinal cord", type:"Topic", levels:["High School","Premed","Med School"], date:"2026-04-06",
-   summary:"The spinal cord carries signals between the brain and the body. Grey matter holds cell bodies, and white matter holds the tracts that carry ascending and descending signals. Reflex circuits can operate at the spinal level without input from the brain.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Spinal cord and spinal nerves section. Edition to be confirmed."], verified:false},
+   summary:"The spinal cord contains organized ascending and descending pathways that convey sensory, motor, and autonomic information between spinal levels and the brain.", sources:["spinalCord"]},
   {id:"brainstem", title:"The brainstem", type:"Topic", levels:["Curious","High School","Premed","Med School"], date:"2026-04-06",
-   summary:"The brainstem connects the forebrain to the spinal cord and includes the midbrain, pons, and medulla. It controls basic functions such as breathing and heart rate, helps regulate arousal, and contains the nuclei of several cranial nerves.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Brain stem and cranial nerves section. Edition to be confirmed."], verified:false},
+   summary:"The brainstem comprises the midbrain, pons, and medulla and contains important nuclei and pathways involved in functions including breathing, heart rate, and arousal.", sources:["brainstem"]},
   {id:"meninges", title:"The meninges", type:"Topic", levels:["High School","Premed","Med School"], date:"2026-04-13",
-   summary:"The brain and spinal cord are wrapped in three membranes called meninges: the dura mater (outer and tough), the arachnoid mater (middle), and the pia mater (inner and thin, close to the tissue). Cerebrospinal fluid circulates in the space between the arachnoid and pia.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Cerebrovascular and ventricular systems section (dura, arachnoid, and pia mater). Edition to be confirmed."], verified:false},
+   summary:"The meninges include dura, arachnoid, and pia. The subarachnoid space between arachnoid and pia contains cerebrospinal fluid; this diagram simplifies the layered anatomy.", sources:["meninges","csfAnatomy"]},
   {id:"cranial-nerves", title:"Cranial nerves (overview)", type:"Topic", levels:["Premed","Med School"], date:"2026-04-13",
-   summary:"There are twelve pairs of cranial nerves. They emerge from the brain rather than the spinal cord and carry sensory signals, motor signals, or both for the head, face, and some internal organs. Many of their nuclei lie in the brainstem.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Brain stem and cranial nerves section. Edition to be confirmed."], verified:false},
+   summary:"The traditional classification describes twelve pairs of cranial nerves carrying sensory, motor, or mixed fibers. Most cranial-nerve nuclei are in the brainstem; the traditional scheme has anatomical complexities.", sources:["cranialNerves"]},
   {id:"cerebral-blood-supply", title:"Blood supply to the brain (overview)", type:"Topic", levels:["Premed","Med School","Researcher"], date:"2026-04-13",
-   summary:"The brain receives blood mainly through the internal carotid and vertebral arteries. These connect at the circle of Willis at the base of the brain, which links the anterior and posterior circulations.",
-   citations:["Brodal P. The Central Nervous System: Structure and Function. Oxford University Press. Cerebrovascular and ventricular systems section. Edition to be confirmed."], verified:false},
-  {id:"case-subarachnoid", title:"Case study: sudden worst headache", type:"Case study", levels:["Curious","High School"], date:"2026-04-20",
-   summary:"Fictional case. Amina, 46, has a sudden, severe headache that she says is the worst of her life. She feels sick, dislikes bright light, and her neck feels stiff. Doctors treat this as an emergency. Bleeding around the brain (subarachnoid haemorrhage) is one possible cause, and brain imaging helps find it quickly. Learning point: a sudden severe headache needs urgent medical assessment, even if it eases. Seek emergency care straight away if you have one.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient."},
-  {id:"case-epidural", title:"Case study: head injury after a fall", type:"Case study", levels:["Curious","High School"], date:"2026-04-20",
-   summary:"Fictional case. Joseph, 34, falls from a ladder and hits his head. He is briefly unconscious, then seems fine for an hour. Later he becomes drowsy and vomits. Bleeding between the skull and the outer covering of the brain (epidural haematoma) can form after a head injury and can worsen quickly. Learning point: a head injury followed by a short clear period and then drowsiness is a warning sign that needs emergency care.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"skull"},
-  {id:"case-hydrocephalus", title:"Case study: slow headache and unsteady walking", type:"Case study", levels:["Curious","High School"], date:"2026-04-20",
-   summary:"Fictional case. Grace, 71, has had months of headaches, unsteady walking, and memory problems. Her family first put these down to ageing. A scan shows enlarged fluid-filled spaces in the brain (ventricles), which can happen when cerebrospinal fluid builds up (hydrocephalus). Learning point: symptoms that develop slowly can still be serious, and new memory or walking problems should be assessed by a doctor.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"ventricles"},
-  {id:"case-seizure", title:"Case study: a first seizure", type:"Case study", levels:["Curious","High School"], date:"2026-04-20",
-   summary:"Fictional case. Daniel, 29, has a seizure at work with no previous history. A scan shows an abnormal area in the brain, which the team later explains may be a tumour, such as a glioma. Learning point: a first seizure in an adult needs medical assessment to find the cause. A tumour is one possible cause among several, and only a doctor can tell which applies.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"neuron"},
-  {id:"case-disc", title:"Case study: back pain that spreads to the leg", type:"Case study", levels:["Curious","High School"], date:"2026-04-20",
-   summary:"Fictional case. Peter, 52, has lower back pain that runs down one leg, with numbness and weakness in the foot. A disc in the lower spine may press on a nerve root, which is called a herniated disc. Learning point: most back pain improves without surgery, but weakness, loss of bladder or bowel control, or numbness in the groin are emergencies that need urgent care.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"spinal"},
-  {id:"case-meningioma", title:"Case study: headaches and a scan finding", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Fatima, 58, has had headaches for several months. A scan done for another reason shows a well-defined lump on the outer surface of the brain, which the team thinks may be a meningioma. These tumours grow from the meninges and are often slow-growing. Learning point: scan findings can be unexpected, and a doctor decides with the patient what follow-up is right.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"meninges"},
-  {id:"case-stroke", title:"Case study: sudden weakness on one side", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Samuel, 67, wakes up with a drooping face, a weak right arm, and slurred speech. A stroke happens when blood supply to part of the brain is cut off, or when a vessel bleeds. The brain loses function quickly, so speed matters. Learning point: sudden weakness, facial droop, or speech trouble are emergency signs. Call emergency services immediately and note the time the symptoms began.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient."},
-  {id:"case-concussion", title:"Case study: a knock to the head in sport", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Chipo, 19, is hit on the head during a football match. She has a headache, feels dizzy, and is sensitive to light. She is not sure whether she lost consciousness. A concussion is a temporary disturbance of brain function after a blow to the head. Learning point: anyone with a head injury who is confused, drowsy, or getting worse needs urgent assessment. Symptoms that last should be checked by a doctor before returning to sport.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient."},
-  {id:"case-trigeminal", title:"Case study: sudden face pain", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Hannah, 61, has brief, electric-shock pain on one side of her face. Touching her cheek or brushing her teeth can set it off. This pattern can be trigeminal neuralgia, which involves the trigeminal nerve. Learning point: facial pain can have several causes, and a doctor should assess it to find out which applies.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient."},
-  {id:"case-parkinson", title:"Case study: a tremor that started on one side", type:"Case study", levels:["Curious","High School","Premed"], date:"2026-04-27",
-   summary:"Fictional case. Robert, 64, notices a slight shake in his left hand at rest, and his movements have become slower. Over time his doctor considers Parkinson disease, which involves loss of dopamine-producing cells in the substantia nigra. Learning point: diagnosis is based on the pattern of symptoms over time, and no single test settles it.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient."},
-  {id:"case-myelopathy", title:"Case study: clumsy hands", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Kofi, 57, notices that his hands have become clumsy. He drops things and struggles with buttons. Pressure on the spinal cord in the neck can cause this, which is called cervical myelopathy. Learning point: gradual changes in hand function or walking should be assessed, because the cause can often be found and monitored.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"spinal"},
-  {id:"case-spinal-injury", title:"Case study: a diving accident", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Nomsa, 24, dives into shallow water and cannot feel or move her legs. Injury to the spinal cord can cause this. Learning point: a suspected spinal injury is a medical emergency. Call emergency services, and do not let the person move their neck or back unless trained rescuers direct it.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"spinal"},
-  {id:"case-aneurysm", title:"Case study: a scan finding without symptoms", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Victor, 49, has a scan for an unrelated problem. It shows a small bulge in an artery at the base of the brain, called an unruptured aneurysm. Most unruptured aneurysms never cause problems, but his doctor discusses the risks and monitoring with him. Learning point: incidental findings need a clear plan and follow-up, not panic or dismissal.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"cerebral-blood-supply"},
-  {id:"case-subdural", title:"Case study: forgetfulness weeks after a fall", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Eleanor, 78, had a minor fall several weeks ago and thought she was fine. Now she is forgetful, unsteady, and has headaches. A scan shows blood collecting between the brain and the skull, called a chronic subdural haematoma. Learning point: after a fall, especially in older adults, symptoms can appear weeks later, so new confusion or headache should be checked.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient.", model:"skull"},
-  {id:"case-abscess", title:"Case study: fever with a headache", type:"Case study", levels:["Curious","High School"], date:"2026-04-27",
-   summary:"Fictional case. Mpho, 35, has a fever, a headache, and confusion. A scan shows a pocket of infection in the brain, called a brain abscess. Infections can spread to the brain from nearby sinuses, ears, teeth, or the bloodstream. Learning point: fever with headache and confusion is a medical emergency that needs immediate hospital care.",
-   citations:["Fictional educational case. Background references to be added and verified."], verified:false, caseLabel:"Fictional, educational. Not a real patient."}
+   summary:"The internal carotid and vertebrobasilar systems contribute to the arterial network at the brain's base. The circle of Willis varies substantially between individuals; a schematic cannot represent an individual's anatomy or collateral capacity.", sources:["brainArteries","circleOfWillis"]}
 ];
 
 const LS = {level:"wane.level", theme:"wane.theme", cards:"wane.cards"};
 let state = { level:"", cards: JSON.parse(localStorage.getItem(LS.cards) || "[]") };
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function sourceLinks(ids){
+  return ids.map(id => {
+    const source = SOURCES[id];
+    if (!source) throw new Error("Missing source record: " + id);
+    return `<li><a href="https://pubmed.ncbi.nlm.nih.gov/${source.pmid}/" target="_blank" rel="noopener">${esc(source.label)}</a> (PMID: ${esc(source.pmid)})</li>`;
+  }).join("");
+}
 
 function applyTheme(t){ document.documentElement.setAttribute("data-theme", t); $("#themeSel").value = t; }
 applyTheme(localStorage.getItem(LS.theme) || "system");
@@ -363,7 +382,7 @@ function setLevel(l){
   document.querySelectorAll("[data-level]").forEach(b => {
     const on = b.dataset.level === l; b.classList.toggle("active", on); b.setAttribute("aria-pressed", on);
   });
-  $("#levelNote").textContent = l ? `Showing content suited to ${l}. Click the level again to clear it.` : "No level selected. Showing all content. You can change your level at any time.";
+  $("#levelNote").textContent = l ? `Showing topics for ${l}. Click the level again to clear this filter.` : "No level selected. All topics are shown. Choose a level to filter, or skip this step.";
   $("#fLevel").value = l;
   render();
 }
@@ -390,8 +409,8 @@ function render(){
       <span class="badge">${esc(x.type)}</span>
       <h4>${esc(x.title)}</h4>
       <p class="meta">${esc(x.summary).slice(0,110)}...</p>
-      <p class="meta">${x.levels.map(esc).join(" · ")} · ${esc(x.date)}</p>
-      <span class="draft">Draft, not yet reviewed</span>
+      <p class="meta">${x.levels.map(esc).join(" · ")} · Added ${esc(x.date)}</p>
+      <span class="draft">Sources checked ${CONTENT_REVIEWED}</span>
     </article>`).join("");
   $("#resultCount").textContent = `${list.length} of ${TOPICS.length} resources`;
   $("#emptyState").classList.toggle("hidden", list.length > 0);
@@ -412,32 +431,45 @@ function openTopic(id){
     <p><button class="secondary" id="back">← Back to results</button></p>
     <span class="badge">${esc(x.type)}</span>
     <h2>${esc(x.title)}</h2>
-    ${x.caseLabel ? `<span class="draft">${esc(x.caseLabel)}</span>` : ""}
     ${x.model ? `<p><button class="secondary" id="open3d">Open the 3D model and diagram for this topic</button></p>` : ""}
-    <p class="meta">Learning level: ${x.levels.map(esc).join(", ")} · Published: ${esc(x.date)} · Source: WANE draft</p>
-    <span class="draft">Draft, not yet reviewed. Last reviewed: none.</span>
-    <span class="draft">${x.verified ? "Citations verified" : "Citations pending verification"}</span>
+    <p><button class="secondary" id="topicResearch">Find related research on PubMed</button></p>
+    <p class="meta">Learning level: ${x.levels.map(esc).join(", ")} · Added: ${esc(x.date)} · Evidence check: ${CONTENT_REVIEWED}</p>
     <p>${esc(x.summary)}</p>
-    <h3>Citations</h3>
-    <ul>${x.citations.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
-    <p class="meta">Citations are references only. No copyrighted text is reproduced.</p>
-    <div class="disclaimer">WANE is an educational resource. It is not a substitute for a qualified clinician, medical training, or professional advice.</div>`;
+    <h3>Sources</h3>
+    <ul>${sourceLinks(x.sources)}</ul>
+    <p class="meta">Sources are linked for checking, not as evidence appraisal or clinical validation. No copyrighted text is reproduced.</p>
+    <div class="disclaimer">For physician education and research reference only. Not a clinical decision-support tool; do not use for diagnosis, treatment, or patient-care decisions.</div>`;
   $("#detail").classList.remove("hidden");
   $("#view-home").classList.add("hidden");
   $("#back").addEventListener("click", closeTopic);
   if (x.model) $("#open3d").addEventListener("click", () => { show("3d"); $("#modelSel").value = x.model; loadModel(x.model); });
+  $("#topicResearch").addEventListener("click", () => searchPubMedTopic(x.title));
   window.scrollTo(0,0);
 }
 function closeTopic(){ $("#detail").classList.add("hidden"); $("#view-home").classList.remove("hidden"); }
 
-function show(v){
-  ["home","study","3d","research","profile","about","legal"].forEach(n => $("#view-"+n)?.classList.toggle("hidden", n !== v));
+const VIEW_ROUTES = { home:"topics", "3d":"structures", research:"pubmed", study:"flashcards", profile:"profile", about:"about", legal:"safety", login:"login" };
+function viewFromRoute(){
+  const route = location.hash.slice(1);
+  return Object.keys(VIEW_ROUTES).find(view => VIEW_ROUTES[view] === route);
+}
+function show(v, updateRoute = true){
+  ["home","study","3d","research","profile","about","legal","login"].forEach(n => $("#view-"+n)?.classList.toggle("hidden", n !== v));
+  document.querySelectorAll("nav a[data-view]").forEach(a => {
+    if (a.dataset.view === v) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
+  if (updateRoute && VIEW_ROUTES[v] && location.hash !== "#"+VIEW_ROUTES[v]) location.hash = VIEW_ROUTES[v];
   $("#detail").classList.add("hidden");
   if (v === "study") renderStudy();
   if (v === "3d") show3D();
   if (v === "profile") fillProfile();
 }
-document.querySelectorAll("nav a").forEach(a => a.addEventListener("click", e => { e.preventDefault(); show(a.dataset.view); }));
+window.addEventListener("hashchange", () => {
+  const view = viewFromRoute();
+  if (view) show(view, false);
+});
+$("#guestContinue").addEventListener("click", () => show("home"));
 
 const INTERVALS = [1,3,7,14];
 function saveCards(){ localStorage.setItem(LS.cards, JSON.stringify(state.cards)); }
@@ -671,16 +703,13 @@ nerve: `<svg viewBox="0 0 400 220" role="img" aria-labelledby="d-nerve" style="w
 <circle cx="200" cy="110" r="95" fill="#e9e2c8" fill-opacity="0.35" stroke="#e9e2c8" stroke-width="3"/>
 <g fill="#f2c96b"><circle cx="200" cy="110" r="22"/><circle cx="221" cy="71" r="22"/><circle cx="221" cy="149" r="22"/><circle cx="168" cy="79" r="22"/><circle cx="168" cy="141" r="22"/></g>
 <g fill="#f2a03d" fill-opacity="0.6"><circle cx="200" cy="110" r="12"/><circle cx="221" cy="71" r="12"/><circle cx="221" cy="149" r="12"/><circle cx="168" cy="79" r="12"/><circle cx="168" cy="141" r="12"/></g>
-<text x="200" y="218" font-size="12" text-anchor="middle" fill="currentColor">Epineurium (outer sheath) · fascicles (yellow) · perineurium (orange)</text></svg>`,
-cerebellum: `<svg viewBox="0 0 400 220" role="img" aria-labelledby="d-cb" style="width:100%;max-width:560px;height:auto;margin-top:.5rem"><title id="d-cb">2D diagram of the cerebellum and brainstem</title>
+<text x="200" y="218" font-size="12" text-anchor="middle" fill="currentColor">Fascicles (yellow) · nerve-fiber markers (orange)</text></svg>`,
+cerebellum: `<svg viewBox="0 0 400 220" role="img" aria-labelledby="d-cb" style="width:100%;max-width:560px;height:auto;margin-top:.5rem"><title id="d-cb">Illustrative schematic of the cerebellum</title>
 <ellipse cx="130" cy="90" rx="62" ry="36" fill="#b58ad6"/><ellipse cx="270" cy="90" rx="62" ry="36" fill="#b58ad6"/>
 <ellipse cx="200" cy="85" rx="22" ry="30" fill="#8f6cc0"/>
 <g stroke="#f2a03d" stroke-width="5"><line x1="160" y1="110" x2="190" y2="140"/><line x1="160" y1="120" x2="190" y2="150"/><line x1="160" y1="130" x2="190" y2="160"/><line x1="240" y1="110" x2="210" y2="140"/><line x1="240" y1="120" x2="210" y2="150"/><line x1="240" y1="130" x2="210" y2="160"/></g>
 <rect x="185" y="140" width="30" height="70" rx="12" fill="#8fd694"/>
-<text x="130" y="150" font-size="12" text-anchor="middle" fill="currentColor">Hemisphere</text>
-<text x="270" y="150" font-size="12" text-anchor="middle" fill="currentColor">Hemisphere</text>
-<text x="200" y="60" font-size="12" text-anchor="middle" fill="currentColor">Vermis</text>
-<text x="300" y="200" font-size="12" fill="currentColor">Brainstem</text></svg>`,
+<text x="200" y="215" font-size="12" text-anchor="middle" fill="currentColor">Illustrative geometry only; no landmarks shown</text></svg>`,
 ventricles: `<svg viewBox="0 0 400 220" role="img" aria-labelledby="d-vent" style="width:100%;max-width:560px;height:auto;margin-top:.5rem"><title id="d-vent">2D diagram of the brain ventricles</title>
 <ellipse cx="200" cy="110" rx="130" ry="82" fill="#cfd8e6" fill-opacity="0.15" stroke="#cfd8e6" stroke-width="2"/>
 <g fill="none" stroke="#6cb2ff" stroke-width="10" stroke-linecap="round"><path d="M 200 70 Q 150 40 140 90 Q 135 130 175 140"/><path d="M 200 70 Q 250 40 260 90 Q 265 130 225 140"/></g>
@@ -700,7 +729,7 @@ spinal: `<svg viewBox="0 0 400 220" role="img" aria-labelledby="d-spinal" style=
 <text x="330" y="60" font-size="12" fill="currentColor">White matter</text>
 <text x="330" y="100" font-size="12" fill="currentColor">Grey matter</text>
 <text x="330" y="140" font-size="12" fill="currentColor">Central canal</text>
-<text x="330" y="180" font-size="12" fill="currentColor">Roots (orange)</text></svg>`,
+<text x="330" y="180" font-size="12" fill="currentColor">Spinal nerves (orange)</text></svg>`,
 meninges: `<svg viewBox="0 0 400 220" role="img" aria-labelledby="d-men" style="width:100%;max-width:560px;height:auto;margin-top:.5rem"><title id="d-men">2D diagram of the meninges</title>
 <circle cx="200" cy="110" r="95" fill="#d9c7a8"/>
 <circle cx="200" cy="110" r="82" fill="#bfd7ea"/>
@@ -710,15 +739,7 @@ meninges: `<svg viewBox="0 0 400 220" role="img" aria-labelledby="d-men" style="
 <text x="330" y="80" font-size="12" fill="currentColor">Arachnoid mater</text>
 <text x="330" y="120" font-size="12" fill="currentColor">Subarachnoid space (CSF)</text>
 <text x="330" y="160" font-size="12" fill="currentColor">Pia mater (inner)</text>
-<text x="330" y="200" font-size="12" fill="currentColor">Brain tissue</text></svg>`,
-skull: `<svg viewBox="0 0 400 220" role="img" aria-labelledby="d-skull" style="width:100%;max-width:560px;height:auto;margin-top:.5rem"><title id="d-skull">2D diagram of the skull and brain with a craniotomy site</title>
-<circle cx="200" cy="110" r="90" fill="#e9e2c8" fill-opacity="0.3" stroke="#e9e2c8" stroke-width="10"/>
-<circle cx="200" cy="110" r="70" fill="#c9a0a0"/>
-<path d="M 150 22 Q 200 4 250 22" fill="none" stroke="#e05a5a" stroke-width="4" stroke-dasharray="6 4"/>
-<text x="330" y="40" font-size="12" fill="currentColor">Craniotomy site</text>
-<text x="330" y="80" font-size="12" fill="currentColor">Skull (bone)</text>
-<text x="330" y="120" font-size="12" fill="currentColor">Brain</text>
-<text x="200" y="215" font-size="12" text-anchor="middle" fill="currentColor">Schematic only. Not a surgical plan.</text></svg>`
+<text x="330" y="200" font-size="12" fill="currentColor">Brain tissue</text></svg>`
 };
 
 
@@ -741,49 +762,47 @@ function buildMeninges(){
   return g;
 }
 
-function buildSkull(){
-  const g = new THREE.Group();
-  const skull = ball([0, 0, 0], 3.6, 0xe9e2c8, 0.25);
-  g.add(skull);
-  g.add(ball([0, 0, 0], 2.8, 0xc9a0a0, 1));
-  g.add(tube([[-1.4, 3.5, 0], [0, 3.7, 0], [1.4, 3.5, 0]], 0.12, 0xe05a5a));
-  return g;
-}
-
 const MODELS = [
   {id:"neuron", group:"Cells", title:"Neuron", build:buildNeuron,
-   summary:"A simplified neuron showing the parts of a nerve cell.",
-   parts:[["f2a03d","Cell body (soma): contains the nucleus and integrates incoming signals"],["6cb2ff","Dendrites: receive input from other neurons"],["8fd694","Axon: carries the action potential away from the cell body"],["e56b8c","Axon terminals: release neurotransmitter at synapses"]]},
+   summary:"A schematic neuron showing a cell body, dendrites, an axon, and terminal branches.",
+   sources:["neuronPolarity","synapse"],
+   parts:[["f2a03d","Cell body (soma)"],["6cb2ff","Dendrites"],["8fd694","Axon"],["e56b8c","Axon terminals"]]},
   {id:"axon", group:"Cells", title:"Myelinated axon", build:buildAxon,
-   summary:"An axon wrapped in myelin segments, with gaps called nodes of Ranvier.",
-   parts:[["8fd694","Axon: the long fibre that carries the signal"],["f2d16b","Myelin segments: insulate the axon and speed signal travel"],["e56b8c","Nodes of Ranvier: gaps between myelin segments where the signal is regenerated"]]},
+   summary:"A schematic axon with myelin segments and nodes of Ranvier.",
+   sources:["myelinatedAxon","neuronPolarity"],
+   parts:[["8fd694","Axon"],["f2d16b","Myelin segments"],["e56b8c","Nodes of Ranvier"]]},
   {id:"astrocyte", group:"Cells", title:"Astrocyte", build:buildAstrocyte,
-   summary:"A star-shaped glial cell with processes that reach neurons and blood vessels.",
-   parts:[["c7a6e8","Astrocyte body and processes"],["e05a5a","Blood vessel: astrocyte end-feet contact vessel walls"]]},
+   summary:"A schematic astrocyte and blood vessel; astrocyte processes are drawn in simplified relation to the vessel.",
+   sources:["bloodBrainBarrier"],
+   parts:[["c7a6e8","Astrocyte body and processes"],["e05a5a","Blood vessel"]]},
   {id:"synapse", group:"Cells", title:"Chemical synapse", build:buildSynapse,
-   summary:"A presynaptic terminal releasing neurotransmitter across a cleft onto receptors on a postsynaptic cell.",
+   summary:"A schematic presynaptic terminal, synaptic cleft, and postsynaptic cell.",
+   sources:["synapse"],
    parts:[["f2a03d","Presynaptic neuron"],["f2d16b","Vesicles: packets of neurotransmitter"],["e56b8c","Neurotransmitter in the synaptic cleft"],["3d7fd1","Receptors on the postsynaptic cell"]]},
   {id:"bbb", group:"Tissue", title:"Blood-brain barrier (cross-section)", build:buildBBB,
-   summary:"Endothelial cells form a tight wall around a capillary, supported by astrocyte end-feet and pericytes.",
+   summary:"A simplified neurovascular-unit cross-section around a capillary.",
+   sources:["bloodBrainBarrier"],
    parts:[["e05a5a","Capillary lumen"],["8fd694","Endothelial cells joined by tight junctions"],["c7a6e8","Astrocyte end-feet"],["f2a03d","Pericytes"]]},
   {id:"nerve", group:"Nerves", title:"Peripheral nerve bundle", build:buildNerve,
-   summary:"Fascicles of nerve fibres bundled inside a protective outer sheath.",
-   parts:[["e9e2c8","Epineurium: outer sheath around the whole nerve"],["f2c96b","Fascicles: bundles of fibres"],["f2a03d","Perineurium: sheath around each fascicle"]]},
-  {id:"cerebellum", group:"Anatomy", title:"Cerebellum and brainstem", build:buildCerebellum,
-   summary:"A simplified cerebellum with its hemispheres, vermis, and connections to the brainstem.",
-   parts:[["b58ad6","Cerebellar hemispheres"],["8f6cc0","Vermis: central part of the cerebellum"],["f2a03d","Peduncles: bundles linking the cerebellum to the brainstem"],["8fd694","Brainstem"]]},
+   summary:"A schematic cross-section showing nerve fascicles.",
+   sources:["peripheralNerve"],
+   parts:[["e9e2c8","Nerve cross-section (simplified)"],["f2c96b","Fascicles: bundles of nerve fibers"],["f2a03d","Nerve-fiber markers"]]},
+  {id:"cerebellum", group:"Anatomy", title:"Cerebellum (schematic)", build:buildCerebellum,
+   summary:"An illustrative shape only; this model does not identify cerebellar landmarks.",
+   sources:["cerebellumFunction"],
+   parts:[["b58ad6","Cerebellum (illustrative shape)"]]},
   {id:"ventricles", group:"Anatomy", title:"Brain ventricles and CSF pathways", build:buildVentricles,
-   summary:"The fluid-filled ventricles and the pathways that connect them.",
+   summary:"A simplified ventricular system with a choroid-plexus marker; not a precise pathway map.",
+   sources:["csfAnatomy","csfProduction","ventricularSystem","cerebrospinalFluid","cerebralAqueduct"],
    parts:[["6cb2ff","Lateral, third, and fourth ventricles and the cerebral aqueduct"],["f2a03d","Choroid plexus: produces cerebrospinal fluid"]]},
   {id:"spinal", group:"Anatomy", title:"Spinal cord (cross-section)", build:buildSpinalCord,
-   summary:"A segment of spinal cord showing grey matter, white matter, and the central canal.",
-   parts:[["e9e2c8","White matter: ascending and descending tracts"],["b8b8c8","Grey matter: cell bodies"],["6cb2ff","Central canal: contains cerebrospinal fluid"],["f2a03d","Roots: nerve fibres entering and leaving the cord"]]},
+   summary:"A schematic spinal-cord cross-section with gray matter, white matter, central canal, and spinal nerves.",
+   sources:["spinalCord","spinalCordMorphology","spinalNerves","cerebrospinalFluid"],
+   parts:[["e9e2c8","White matter: ascending and descending tracts"],["b8b8c8","Grey matter"],["6cb2ff","Central canal: contains cerebrospinal fluid"],["f2a03d","Spinal nerves (schematic)"]]},
   {id:"meninges", group:"Anatomy", title:"Meninges around the brain", build:buildMeninges,
-   summary:"The three membranes that surround the brain, shown as layers.",
-   parts:[["d9c7a8","Dura mater: outer, tough layer"],["bfd7ea","Arachnoid mater: middle layer"],["9fc2d9","Pia mater: inner layer close to the brain"],["c9a0a0","Brain tissue"]]},
-  {id:"skull", group:"Anatomy", title:"Skull and craniotomy site", build:buildSkull,
-   summary:"The skull around the brain, with the area where a craniotomy opening would be made marked.",
-   parts:[["e9e2c8","Skull (bone)"],["c9a0a0","Brain"],["e05a5a","Craniotomy site (schematic marker, not a surgical plan)"]]}
+   summary:"A schematic layering of the meninges around brain tissue.",
+   sources:["meninges","csfAnatomy"],
+   parts:[["d9c7a8","Dura mater: outer layer"],["bfd7ea","Arachnoid mater: middle layer"],["9fc2d9","Pia mater: inner layer close to the brain"],["c9a0a0","Brain tissue"]]},
 ];
 
 let v3 = null;
@@ -831,10 +850,15 @@ function loadModel(id){
   if (!m) return;
   $("#modelInfo").innerHTML = `
     <h3>${esc(m.title)}</h3>
-    <p class="meta">${esc(m.group)} · Schematic, not reviewed by a clinician · ${esc(m.summary)}</p>
+    <p class="meta">${esc(m.group)} · Schematic · ${esc(m.summary)} Evidence checked ${CONTENT_REVIEWED}.</p>
+    <p><button class="secondary" id="modelResearch">Find related research on PubMed</button></p>
     <h4>2D diagram</h4>
     ${SVGS[m.id] || ""}
-    <ul>${m.parts.map(p => `<li><span style="color:#${p[0]}">■</span> ${esc(p[1])}</li>`).join("")}</ul>`;
+    <ul>${m.parts.map(p => `<li><span style="color:#${p[0]}">■</span> ${esc(p[1])}</li>`).join("")}</ul>
+    <h4>Sources</h4>
+    <ul>${sourceLinks(m.sources)}</ul>
+    <p class="meta">The sources support the brief anatomy descriptions; they do not validate the shape, proportions, or clinical use of this schematic.</p>`;
+  $("#modelResearch").addEventListener("click", () => searchPubMedTopic(m.title));
   if (!initViewer()) return;
   if (v3.current){ v3.scene.remove(v3.current); disposeGroup(v3.current); }
   v3.current = m.build();
@@ -884,19 +908,34 @@ $("#pClear").addEventListener("click", () => {
 /* ---------- PubMed search (NCBI E-utilities) ---------- */
 const EUTILS = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/";
 const EUTIL_PARAMS = "&tool=WANE";
+let pmSearchController = null;
+function searchPubMedTopic(term){
+  show("research");
+  $("#pmQ").value = term;
+  pubmedSearch(term);
+}
 async function pubmedSearch(term){
   const status = $("#pmStatus"), list = $("#pmResults");
-  status.textContent = "Searching PubMed...";
+  const submitButton = $("#pmForm button[type='submit']");
+  if (pmSearchController) pmSearchController.abort();
+  const controller = new AbortController();
+  pmSearchController = controller;
+  status.textContent = `Searching PubMed for “${term}”…`;
+  list.setAttribute("aria-busy", "true");
   list.innerHTML = "";
+  submitButton.disabled = true;
+  submitButton.textContent = "Searching…";
   try {
-    const s = await fetch(`${EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=10&sort=relevance&term=${encodeURIComponent(term)}${EUTIL_PARAMS}`);
-    if (!s.ok) throw new Error("search failed");
+    const s = await fetch(`${EUTILS}esearch.fcgi?db=pubmed&retmode=json&retmax=10&sort=relevance&term=${encodeURIComponent(term)}${EUTIL_PARAMS}`, {signal:controller.signal});
+    if (!s.ok) throw new Error(`PubMed search returned HTTP ${s.status}`);
     const ids = (await s.json()).esearchresult?.idlist || [];
+    if (controller.signal.aborted) return;
     if (!ids.length){ status.textContent = "No PubMed results for that search. Try different or broader terms."; return; }
-    const r = await fetch(`${EUTILS}esummary.fcgi?db=pubmed&retmode=json&id=${ids.join(",")}${EUTIL_PARAMS}`);
-    if (!r.ok) throw new Error("summary failed");
+    const r = await fetch(`${EUTILS}esummary.fcgi?db=pubmed&retmode=json&id=${ids.join(",")}${EUTIL_PARAMS}`, {signal:controller.signal});
+    if (!r.ok) throw new Error(`PubMed could not load article details (HTTP ${r.status})`);
     const data = (await r.json()).result || {};
-    status.textContent = `Showing ${ids.length} results from PubMed (most relevant first).`;
+    if (controller.signal.aborted) return;
+    status.textContent = `Showing ${ids.length} results from PubMed via NCBI E-utilities (most relevant first).`;
     list.innerHTML = ids.map(id => {
       const d = data[id] || {};
       const authors = (d.authors || []).slice(0, 3).map(a => esc(a.name)).join(", ") + ((d.authors || []).length > 3 ? ", et al." : "");
@@ -906,7 +945,15 @@ async function pubmedSearch(term){
       </li>`;
     }).join("");
   } catch (err) {
-    status.textContent = "PubMed could not be reached. Check your internet connection and try again.";
+    if (err.name === "AbortError") return;
+    status.innerHTML = `PubMed search failed. Check your connection or <a href="https://pubmed.ncbi.nlm.nih.gov/?term=${encodeURIComponent(term)}" target="_blank" rel="noopener">search PubMed directly</a>.`;
+  } finally {
+    if (pmSearchController === controller) {
+      pmSearchController = null;
+      list.setAttribute("aria-busy", "false");
+      submitButton.disabled = false;
+      submitButton.textContent = "Search PubMed";
+    }
   }
 }
 $("#pmForm").addEventListener("submit", e => { e.preventDefault(); const t = $("#pmQ").value.trim(); if (t) pubmedSearch(t); });
@@ -1969,6 +2016,9 @@ render();
 
 } )();
 
+</script>
+<script>
+show(viewFromRoute() || "home", false);
 </script>
 </body>
 </html>
